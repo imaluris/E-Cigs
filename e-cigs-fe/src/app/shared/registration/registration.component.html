@@ -1,0 +1,190 @@
+<div class="registration-container">
+        
+        <div class="stepper">
+            <div class="title">
+                <h1>Registrati</h1>
+                <h3>Inserisci i tuoi dati e prosegui con la registrazione</h3>
+                <hr>
+            </div>
+            <mat-stepper linear="true" #stepper>
+                <mat-step [stepControl]="userFormGroup">
+                <form [formGroup]="userFormGroup">
+                    <ng-template matStepLabel>Accesso</ng-template>
+                    <div class="user-first-row">
+                        <div>
+                            <h1>CREDENZIALI DI ACCESSO</h1>
+                        </div>
+                        <mat-form-field class="email" appearance="outline"> 
+                            <mat-label matFor="email">Email</mat-label>
+                            <input id="email" matInput  placeholder="Email"  formControlName="emailCtrl" required>
+                        </mat-form-field>
+                        <mat-form-field class="type" appearance="outline">
+                            <mat-label matFor="type">Tipologia</mat-label>
+                            <mat-select id="type" formControlName="typeCtrl">
+                              <mat-option value="USER">User</mat-option>
+                              <mat-option value="ADMIN">Admin</mat-option>
+                            </mat-select>
+                          </mat-form-field>
+                    </div>
+                    <div class="user-second-row">
+                        <mat-form-field class="password" appearance="outline">
+                            <mat-label matFor="password">Password</mat-label>
+                            <input id="password" matInput [type]="hide ? 'password' : 'text'" placeholder="password" formControlName="pswCtrl" required>
+                            <mat-error *ngIf="userFormGroup.invalid">{{getErrorMessagePassword()}}</mat-error>
+                            <button mat-icon-button matSuffix (click)="hide = !hide" [attr.aria-label]="'Hide password'" [attr.aria-pressed]="hide">
+                                <mat-icon>{{hide ? 'visibility_off' : 'visibility'}}</mat-icon>
+
+                            </button>
+                        </mat-form-field>
+                        <mat-form-field class="confirmpass"appearance="outline">
+                            <mat-label matFor="confirmpsw">Conferma password</mat-label>
+                            <input id="confirmpsw" matInput [type]="hideconfirm ? 'password' : 'text'" placeholder="Conferma password" formControlName="confirmpswCtrl" required (input)="onConfirmPasswordInput()">
+                            <mat-error *ngIf="userFormGroup.invalid">{{getErrorMessageConfirmPassword()}}</mat-error>
+                            <button mat-icon-button matSuffix (click)="hideconfirm = !hideconfirm" [attr.aria-label]="'Hide password'" [attr.aria-pressed]="hideconfirm">
+                                <mat-icon>{{hideconfirm ? 'visibility_off' : 'visibility'}}</mat-icon>
+                            </button>
+                        </mat-form-field>
+                    </div>       
+                    <div>
+                        <mat-checkbox id="checkbox-below-text" formControlName="isChecked" (change)="checkboxChanged()">Ho preso visione dell'informativa privacy</mat-checkbox>
+                    </div>   
+
+                    <div class="campi">
+                        <h3>*Campi obbligatori</h3>
+                    </div>
+                    <hr>
+                    <div class="buttons">
+                        <div class="back-button">
+                            <button mat-button matStepperPrevious routerLink="/login">RITORNA ALLA LOGIN</button>
+                        </div>
+                        <div class="next-button">
+                            <button mat-button mat-flat-button matStepperNext [disabled]="userFormGroup.invalid" (click)="registerUser()">AVANTI</button>
+                        </div>
+                    </div>
+                </form>
+                </mat-step>
+                <mat-step [stepControl]="customerFormGroup" label="Anagrafica">
+                <form [formGroup]="customerFormGroup">
+                    <div class="user-first-row">
+                        <div>
+                            <h1>DATI ANAGRAFICI</h1>
+                        </div>
+                        <mat-form-field class="surname" appearance="outline"> 
+                            <mat-label matFor="surname">Cognome</mat-label>
+                            <input id="surname" matInput  placeholder="surname" formControlName="surnameCtrl" required>
+                        </mat-form-field>
+                        <mat-form-field class="name" appearance="outline"> 
+                            <mat-label matFor="name">Nome</mat-label>
+                            <input id="name" matInput  placeholder="name" formControlName="nameCtrl" required>
+                        </mat-form-field>
+                    </div>
+                    <div class="user-second-row">
+                        <mat-form-field class="date" appearance="outline">
+                            <mat-label matFor="date">Scegli una data</mat-label>
+                            <input id="date" matInput [matDatepicker]="picker" formControlName="dateCtrl">
+                            <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+                            <mat-datepicker #picker></mat-datepicker>
+                          </mat-form-field>
+                        <mat-form-field class="gender" appearance="outline">
+                            <mat-label matFor="gender">Genere</mat-label>
+                            <mat-select id="gender" formControlName="genderCtrl">
+                            <mat-option value="Uomo">Uomo</mat-option>
+                            <mat-option value="Donna">Donna</mat-option>
+                            </mat-select>
+                        </mat-form-field>
+                    </div>
+                    <div class="user-third-row">
+                        <mat-form-field class="country" appearance="outline"> 
+                            <mat-label matFor="country">Nazione</mat-label>
+                            <input id="country" matInput  placeholder="Nazione" formControlName="countryCtrl" required>
+                        </mat-form-field>
+                        <mat-form-field class="province" appearance="outline">
+                            <mat-label matFor="province">Provincia</mat-label>
+                            <mat-select id="province" formControlName="provinceCtrl">
+                            <mat-option value="RM">RM</mat-option>
+                            <mat-option value="TR">TR</mat-option>
+                            </mat-select>
+                        </mat-form-field>
+                        <mat-form-field class="residency" appearance="outline"> 
+                            <mat-label matFor="residency">Città di residenza</mat-label>
+                            <input id="residency" matInput  placeholder="Residenza" formControlName="residencyCtrl" required>
+                        </mat-form-field>
+                        <mat-form-field class="address" appearance="outline"> 
+                            <mat-label matFor="address">Indirizzo</mat-label>
+                            <input id="address" matInput  placeholder="Indirizzo" formControlName="addressCtrl" required>
+                        </mat-form-field>
+                    </div>
+
+                    <div class="campi">
+                        <h3>*Campi obbligatori</h3>
+                    </div>
+                    <hr>
+                    <div class="buttons">
+                        <div class="back-button">
+                            <button mat-button matStepperPrevious>INDIETRO</button>
+                        </div>
+                        <div class="next-button" *ngIf="isAdmin">
+                            <button mat-button mat-flat-button matStepperNext [disabled]="customerFormGroup.invalid" (click)="registerCustomer()">AVANTI</button>
+                        </div>
+                        <div class="next-button" *ngIf="!isAdmin">
+                            <button mat-button mat-flat-button matStepperNext [disabled]="customerFormGroup.invalid" (click)="registerCustomer()">CONFERMA</button>
+                        </div>
+                    </div>
+                </form>
+                </mat-step>
+                <mat-step [stepControl]="shopFormGroup" label="Negozio" *ngIf="isAdmin">
+                    <form [formGroup]="shopFormGroup">
+                        <div class="user-first-row">
+                            <div>
+                                <h1>INFO</h1>
+                            </div>
+                            <mat-form-field class="shopname" appearance="outline"> 
+                                <mat-label matFor="shopname">Nome</mat-label>
+                                <input id="shopname" matInput  placeholder="Nome" formControlName="shopnameCtrl" required>
+                            </mat-form-field>
+                        </div>
+                        <div class="user-second-row">
+                            <mat-form-field class="description" appearance="outline"> 
+                                <mat-label matFor="description">Descrizione</mat-label>
+                                <input id="description" matInput  placeholder="Descrizione" formControlName="descriptionCtrl" required>
+                            </mat-form-field>
+                        </div>
+                        <div class="user-third-row">
+                            <mat-form-field class="shop-province" appearance="outline"  >
+                                <mat-label matFor="province">Provincia</mat-label>
+                                <mat-select id="province" formControlName="provinceCtrl">
+                                <mat-option value="RM">RM</mat-option>
+                                <mat-option value="TR">TR</mat-option>
+                                </mat-select>
+                            </mat-form-field>
+                            <mat-form-field class="shop-country" appearance="outline"> 
+                                <mat-label matFor="shopcountry">Nazione</mat-label>
+                                <input id="shopcountry" matInput  placeholder="Nazione" formControlName="countryCtrl" required>
+                            </mat-form-field>
+                            <mat-form-field class="shop-residency" appearance="outline"> 
+                                <mat-label matFor="shopresidency">Città</mat-label>
+                                <input id="shopresidency" matInput  placeholder="Città" formControlName="residencyCtrl" required>
+                            </mat-form-field>
+                            <mat-form-field class="shop-address" appearance="outline"> 
+                                <mat-label matFor="shopaddress">Indirizzo</mat-label>
+                                <input id="shopaddress" matInput  placeholder="Indirizzo" formControlName="addressCtrl" required>
+                            </mat-form-field>
+                        </div>   
+    
+                        <div class="campi">
+                            <h3>*Campi obbligatori</h3>
+                        </div>
+                        <hr>
+                        <div class="buttons">
+                            <div class="back-button">
+                                <button mat-button matStepperPrevious>INDIETRO</button>
+                            </div>
+                            <div class="next-button">
+                                <button mat-button mat-flat-button matStepperNext [disabled]="shopFormGroup.invalid" (click)="registerShop()">CONFERMA</button>
+                            </div>
+                        </div>
+                    </form>
+                </mat-step>
+            </mat-stepper>
+        </div>
+</div>

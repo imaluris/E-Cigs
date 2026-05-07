@@ -1,0 +1,75 @@
+<app-header></app-header>
+<mat-drawer-container class="example-container">
+    <mat-drawer position="end" #sidenav mode="over">
+        <div class="cart-container">
+            <div class="button-close">
+                <button mat-icon-button (click)="close()">
+                    <mat-icon>close</mat-icon>
+                </button>
+            </div>
+            <div class="title">
+                <h1>Carrello</h1>
+            </div>
+            <div class="list-item">
+                <div class="item" *ngFor="let product of cartList">
+                    <div class="column-left">
+                        <div class="img-container">
+                            <img [src]="product.description">
+                        </div>
+                    </div>
+                    <div class="column-right">
+                        <div class="first-row">
+                            <div class="product-name">
+                                <h1>{{product.productname}}</h1>
+                            </div>
+                            <div class="product-price">
+                                <h1>{{product.price | currency: 'EUR': 'symbol'}}</h1>
+                            </div>
+                        </div>
+                        <div class="second-row">
+                            <div class="product-type">
+                                <h1>{{product.type}}</h1>
+                            </div>
+                            <div class="product-delete">
+                                <button mat-icon-button (click)="removeFromCart(product.id)">
+                                    <mat-icon>delete</mat-icon>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+            <div class="buttons">
+                <div class="first-row">
+                    <div class="sub-total">
+                        <h1>Sub-totale:</h1>
+                    </div>
+                    <div class="sub-total-price">
+                        <h1>{{subtotal | currency: 'EUR': 'symbol'}}</h1>
+                    </div>
+                </div>
+                <div class="second-row">
+                    <div class="total">
+                        <h1>Totale:</h1>
+                    </div>
+                    <div class="total-price">
+                        <h1>{{total | currency: 'EUR': 'symbol'}}</h1>
+                    </div>
+                </div>
+                <div class="complete-order">
+                    <button mat-flat-button *ngIf="productexist" (click)="buyProducts()">CONCLUDI ORDINE</button>
+                </div>
+                <div class="continue-research">
+                    <button mat-button (click)="close()">CONTINUA RICERCA</button>
+                </div>
+            </div>
+
+        </div>
+    </mat-drawer>
+    <mat-drawer-content>
+        <router-outlet></router-outlet>
+    </mat-drawer-content>
+</mat-drawer-container>
+

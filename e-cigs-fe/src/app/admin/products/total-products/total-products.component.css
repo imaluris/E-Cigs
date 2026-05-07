@@ -1,0 +1,42 @@
+.total-products-container{
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    background-color: white;
+}
+
+.total{
+    margin:0;
+}
+
+.total h1{
+    font-size:15px;
+    color: gray;
+    margin:unset;
+}
+
+.total-fixed{
+    display: flex;
+    z-index: 1;
+}
+
+.contanier{
+    display: flex;
+    height: 100%;
+}
+
+:ng-deep .graph-total{
+    display: flex;
+    margin: unset !important;
+    height: fit-content !important;
+    width: fit-content !important;
+}
+
+::ng-deep .graph-total canvas{
+   margin-right: 0;
+   display: flex;
+   width: 50%;
+   height: 50%;
+   scale:90%;
+}

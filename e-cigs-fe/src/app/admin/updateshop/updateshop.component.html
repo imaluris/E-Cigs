@@ -1,0 +1,49 @@
+<div class="container">
+  <div class="main-text">
+    <div class="text">
+      <span>Il tuo profilo / <span id="current-page">Modifica Negozio</span></span>
+      <h1>Modifica Negozio</h1>
+    </div>
+  </div>
+
+  <div class="form-div">
+    <form [formGroup]="shopform" (ngSubmit)="save()">
+      <div class="first-row">
+        <h1>{{shopdto.shopname}}</h1>
+        <button mat-flat-button class="save-button" type="submit" [disabled]="shopform.invalid">
+          Salva
+        </button>
+      </div>
+      <div class="second-row">
+        <mat-form-field appearance="outline" class="form-second-row-1">
+          <mat-label>Nome</mat-label>
+          <input matInput  placeholder="Nome negozio" formControlName="shopname"/>
+        </mat-form-field>
+      </div>
+      <div class="third-row">
+        <mat-form-field appearance="outline" class="form-third-row-1">
+          <mat-label>Indirizzo</mat-label>
+          <input matInput  placeholder="Indirizzo" formControlName="address"/>
+        </mat-form-field>
+        <mat-form-field appearance="outline" class="form-third-row-2">
+          <mat-label>Nazione</mat-label>
+          <input matInput  placeholder="Nazione" formControlName="country"/>
+        </mat-form-field>
+        <mat-form-field appearance="outline" class="form-third-row-3">
+          <mat-label>Provincia</mat-label>
+          <input matInput  placeholder="Provincia" formControlName="province"/>
+        </mat-form-field>
+        <mat-form-field appearance="outline" class="form-third-row-4">
+          <mat-label>Città di resdidenza</mat-label>
+          <input matInput  placeholder="Città di resdidenza" formControlName="residency"/>
+        </mat-form-field>
+      </div>
+      <div class="fourth-row">
+        <mat-form-field style="resize: none !important;" appearance="outline" class="form-fourth-row-1" >
+          <mat-label>Descrizione</mat-label>
+          <textarea class="textarea1" matInput placeholder="Descrizione *" formControlName="description"></textarea>
+        </mat-form-field>
+      </div>
+    </form>
+  </div>
+</div>

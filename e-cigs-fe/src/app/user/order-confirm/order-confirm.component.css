@@ -1,0 +1,97 @@
+.confirm-container{
+    display: flex;
+    flex-direction: column;
+    background-color: white;
+    width:70%;
+    margin-right: auto;
+    margin-left: auto;
+    margin-top: 4%;
+    
+    padding:3%;
+}
+
+/* PRIMA RIGA */
+::ng-deep .order-confirm-icon mat-icon{
+    scale:300% !important;
+    margin-bottom:3% !important;
+    color:blue !important;
+    margin-left:2% !important;
+    margin-bottom:2% !important;
+
+}
+
+/* SECONDA RIGA */
+.address-title h3{
+    margin: unset;
+}
+/* TERZA RIGA */
+.third-row{
+    display: flex;
+    flex-direction: column;
+    height: 200px;
+    overflow:auto;
+}
+
+.product-list{
+    display: flex;
+    flex-direction: row;
+
+}
+
+.col-sx{
+    width: 15%;
+}
+
+.col-dx{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    width: 85%;
+    margin-left:1%;
+}
+
+/* QUARTA RIGA */
+.fourth-row{
+    display: flex;
+    flex-direction: column;
+}
+
+.row-subtotal{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+}
+
+.row-total{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+}
+
+.fourth-row h1{
+    font-size: 15px;;
+}
+
+.row-subtotal h1{
+    margin: unset;
+}
+
+.image-container{
+    display: flex;
+    flex-direction: column;
+    width:100px;
+    height: 100px;
+    margin-right: 10%;
+    justify-content: center;
+    align-items: center;
+    background-color: black;
+    border-radius: 10%;
+
+}
+
+.image-container img{
+  max-width:100%;
+  max-height: 100%;
+  border-radius: 5%;
+
+}

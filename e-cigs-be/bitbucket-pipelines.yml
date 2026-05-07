@@ -1,0 +1,45 @@
+pipelines:
+  default:
+      - step:
+          name: build
+          image: maven:3.8.4-jdk-11
+          caches: 
+            - maven
+          artifacts:
+            - "build/**"
+          script:
+            - mvn clean install -DskipTests
+            - mvn clean package verify -DskipTests
+            - mkdir build
+            - cp ./discoveryserver/target/discoveryserver.jar build/
+            - cp ./spring-gateway/target/gateway.jar build/
+            - cp ./microservizio1/target/micro1.jar build/
+            - cp ./microservizio2/target/micro2.jar build/
+
+      - step:
+          image: docker/compose
+          name: Build and dockerize
+          services:
+            - docker
+          script:
+            - docker-compose build
+            - docker login $DOCKER_REPOSITORY -u $DOCKER_USERNAME -p $DOCKER_PASSWORD
+            - docker push $DOCKER_REPOSITORY/formazione/microservizi/ecigs/discoveryserver
+            - docker push $DOCKER_REPOSITORY/formazione/microservizi/ecigs/gateway
+            - docker push $DOCKER_REPOSITORY/formazione/microservizi/ecigs/micro1
+            - docker push $DOCKER_REPOSITORY/formazione/microservizi/ecigs/micro2
+      - step:
+          image: atlassian/default-image:3
+          name: deploy
+          deployment: test
+          services:
+            - docker
+          script:
+            - docker login $DOCKER_REPOSITORY -u $DOCKER_USERNAME -p $DOCKER_PASSWORD
+            - docker-compose -H ssh://$REMOTE_SERVER pull
+            - docker-compose -H ssh://$REMOTE_SERVER -p "ecigs" up -d --no-build
+            
+definitions:
+  services:
+    docker:
+      memory: 2048

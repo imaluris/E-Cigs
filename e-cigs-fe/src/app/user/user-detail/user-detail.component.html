@@ -1,0 +1,33 @@
+<div class="container-detail">
+    <div class="background">
+        <div class="header">
+        </div>
+    </div>
+    <div class="content">
+        <div class="image">
+            <img [src]="profileImageUrl" alt="icona ecigs"/>
+        </div>
+        <div class="details">
+            <div class="nome-email">
+                <h1>{{customerData.name}} {{customerData.surname}}</h1>
+                <h3>{{user.username}}</h3>
+            </div>
+            <div class="genere">
+                <span>GENERE</span>
+                <span>{{customerData.gender}}</span>
+            </div>
+            <div class="data">
+                <span>DATA DI NASCITA</span>
+                <span>{{customerData.dateofbirth  | date: 'dd/MM/yyyy'}}</span>
+            </div>
+            <div class="residency">
+                <span>DATI DI RESDENZA</span>
+                <span>{{customerData.residency}}</span>
+            </div>
+        </div>
+        <div class="button">
+            <button id="bottone"mat-stroked-button routerLink="../user-update-profile">Modifica</button>
+        </div>
+    </div>
+
+</div>

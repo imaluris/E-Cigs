@@ -1,0 +1,16 @@
+<div class="product-sales-container">
+    <div class="sales">
+        <h1>Vendite</h1>
+    </div>
+    <div class="graph-container">
+        <div class="graph-sales">
+            <canvas baseChart 
+                [datasets]="lineChartData.datasets"
+                [labels]="lineChartData.labels"
+                [options]="lineChartOptions"
+                [legend]="lineChartLegend" 
+                [type]="lineChartType">
+        </canvas>
+        </div>
+    </div>
+</div>

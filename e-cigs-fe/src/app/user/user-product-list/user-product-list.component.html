@@ -1,0 +1,61 @@
+<div class="container-product">
+  <div class="header-image">
+
+  </div>
+  <div class="empty-space">
+
+  </div>
+  <div class="filterandsearch" fxLayout="row wrap" fxLayoutGap="5px">
+    <div class="filters" fxLayout="row wrap" fxLayoutGap="5px">
+      <div class="filtertype">
+        <mat-form-field>
+          <mat-label>Tipologia</mat-label>
+          <mat-select (selectionChange)="filterItemsType($event.value)">
+            <mat-option value="all">tutte</mat-option>
+            <mat-option *ngFor="let type of uniqueTypes" [value]="type">{{type}}</mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+      <div class="filterprice">
+        <mat-form-field>
+          <mat-label>Prezzo</mat-label>
+          <mat-select (selectionChange)="filterItemsPrice($event.value)">
+            <mat-option [value]=300.00>tutti</mat-option>
+            <mat-option [value]=20.00>< 20€</mat-option>
+            <mat-option [value]=50.00>< 50€</mat-option>
+            <mat-option [value]=100.00>< 100€</mat-option>
+            <mat-option [value]=200.00>< 200€</mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+    </div>
+    <div class="search">
+      <mat-form-field>
+        <input matInput [(ngModel)]="inputSearch" placeholder="Cerca">
+        <button mat-button matSuffix (click)="search(inputSearch)">
+          <mat-icon>search</mat-icon>
+        </button>
+      </mat-form-field>
+    </div>
+  </div>
+
+  <div class="container-list">
+    <div class="list-products" fxLayout="row wrap" fxLayoutGap="5px">
+      <mat-card class="product-card" *ngFor="let product of filteredItems;let i = index">
+        <div class="image-container">
+          <img mat-card-image [src]="product.description">
+        </div>
+        <mat-card-header>
+          <mat-card-title id="title-product">{{product.productname}}</mat-card-title>
+          <mat-card-subtitle>{{product.type}}</mat-card-subtitle>
+        </mat-card-header>
+        <mat-card-content>{{product.price | currency: 'EUR': 'symbol'}}</mat-card-content>
+        <mat-card-actions>
+          <div class="form-button">
+            <button mat-flat-button (click)="detailProduct(product.id)">Acquista</button>
+          </div>
+        </mat-card-actions>
+      </mat-card>
+    </div>
+  </div>
+</div>

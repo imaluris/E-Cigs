@@ -1,0 +1,31 @@
+.title{
+    margin-left:8.5%;
+    margin-top:3%;
+}
+
+.container-user{
+    display: flex;
+    flex-direction: column;
+}
+
+.dashboard-details{
+    display: flex;
+    flex-direction: column;
+}
+
+.container{
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    height: 75vh;
+    width: 90%;
+    margin: 0 auto;
+}
+
+.content1{
+    width: 27%;
+}
+.content2{
+    width: 65%;
+}
+

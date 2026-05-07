@@ -1,0 +1,145 @@
+.container-product{
+    width:100%;
+    display: flex;
+    flex-direction: column;
+
+}
+
+.header-image{
+    background-image: url('/../assets/background-product.jpg');
+    background-repeat: no-repeat;
+    background-size:100%;
+    width:100%;
+    height:35vh;
+    justify-content: center;
+    align-items: center;
+    zoom: 100%;
+}
+
+.filterandsearch{
+    display: flex;
+    flex-direction: row;
+    margin-left:11%;
+    margin-right:10%;
+    margin-top: 2%;
+    justify-content: space-between;
+}
+.filters{
+    display: flex;
+    flex-direction: row;
+}
+
+
+.filtertype{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-content: center;
+    margin-right:2%;
+}
+
+.search{
+    flex-basis: 20%;
+    margin-right:3%;
+}
+.list-products{
+    display: flex;
+    flex-direction: row;
+    height: auto;
+    margin-left:auto;
+    margin-right:auto;
+    margin-bottom:5%;
+    width: 79%;
+
+}
+
+.container-list{
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.product-card {
+    max-width: 180px;
+    margin:1%;
+  }
+  
+  .example-header-image {
+    background-image: url('https://material.angular.io/assets/img/examples/shiba1.jpg');
+    background-size: cover;
+  }
+
+  /*MODIFICHE CARD ANGULAR MATERIAL*/
+  ::ng-deep .mat-mdc-card-title{
+    font-size: unset !important;
+    overflow: hidden !important;
+    display: -webkit-box !important;
+    -webkit-line-clamp: 1 !important;
+                        line-clamp: 2 !important; /* number of lines to show */
+  }
+
+  ::ng-deep .mat-mdc-card-content{
+    font-weight: bold !important;
+    margin-top:5%;
+    margin-bottom:5%;
+  }
+
+  
+  ::ng-deep .mat-mdc-card-header{
+    padding: 5% 5% 5% 10% !important;
+    
+  }
+
+  .form-button button{
+    background-color:rgb(34, 84, 171);
+    width:100%;
+    color:white!important;
+}
+
+::ng-deep.mdc-card__actions{
+    justify-content: center;
+    display: unset !important;
+}
+
+::ng-deep .mdc-line-ripple::before{
+    position: unset !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    width: unset !important;
+    border: unset !important;
+    content: unset !important;
+  } 
+::ng-deep .mdc-line-ripple::after{
+    position: unset !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    width: unset !important;
+    border: unset !important;
+    content: unset !important;
+  }
+
+  ::ng-deep .mdc-text-field{
+    border: solid 1px;
+    border-bottom-right-radius: 4px !important;
+    border-bottom-left-radius: 4px !important;
+  }
+
+  .image-container{
+    display: flex;
+    flex-direction: column;
+    width:180px;
+    height: 180px;
+    margin-bottom: 10%;
+    border-radius: 10%;;
+    justify-content: center;
+    align-items: center;
+    background-color: black;
+}
+
+.image-container img{
+  border-radius: 3%;;
+  max-width:100%;
+  max-height: 100%;
+}
+
+ 

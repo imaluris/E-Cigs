@@ -1,0 +1,56 @@
+.sidebar-buttons-div{
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+button{
+  width: 100%;
+  height: 100%;
+}
+
+.sidebar-main-panel{
+  display: flex;
+  justify-content: space-between;
+}
+::ng-deep .mat-content {
+  display: unset !important;
+}
+.icon{
+  flex-basis: 20%;
+}
+::ng-deep .mat-expansion-panel-body{
+  padding: 0 0 0 !important;
+}
+::ng-deep .profile-button .mat-button-toggle-label-content{
+  width: 52%;
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center;
+}
+.icon-button{
+  margin-left: 10%;
+}
+.mat-button-toggle-standalone.mat-button-toggle-appearance-standard, .mat-button-toggle-group-appearance-standard{
+  border: unset;
+
+}
+.mat-button-toggle-standalone, .mat-button-toggle-group {
+  display: unset;
+
+}
+/* todo: gestire i bordi separatamente */
+
+::ng-deep .mat-button-toggle-button{
+  border-style: solid !important;
+  border-width: 0.5px !important;
+  border-color: gainsboro !important;
+}
+
+mat-expansion-panel, mat-expansion-panel-header,mat-button-toggle-group {
+  border-radius: unset !important;
+  margin: 0; }
+
+  ::ng-deep .profile-button .mat-button-toggle-label-content{
+    padding: 0px 12px !important;
+  }

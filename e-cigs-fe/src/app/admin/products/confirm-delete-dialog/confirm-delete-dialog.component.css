@@ -1,0 +1,55 @@
+button {
+    margin-right: 8px;
+  }
+
+.dialog-container{
+    display: flex;
+    flex-direction: column ;
+    margin-top: 7%;
+  }
+
+  .title{
+    display: flex;
+
+    align-content: center;
+    justify-content: center;
+  }
+
+  .subtitle{
+    display: flex;
+
+    align-content: center;
+    justify-content: center;
+  }
+
+
+
+  .buttons{
+    display: flex;
+    flex-direction: row;
+    align-content: center;
+    margin-top:10%;
+    margin-left:6%;
+    margin-right:5%;
+    justify-content: space-between;
+  }
+
+  .button-delete button {
+    background-color:rgb(212, 40, 40);
+    color:white!important;
+    height: 40px;
+    width: 100px;
+    justify-content: center;
+  }
+
+  .button-cancel{
+    display: flex;
+  }
+
+  .button-cancel button {
+    background-color:white !important;
+    color:rgb(34, 84, 171)!important;
+    height: 40px;
+    width: 100px;
+    justify-content: center;
+  }

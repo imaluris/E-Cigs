@@ -1,0 +1,135 @@
+.example-container {
+  width: 100%;
+  height: 93%;
+  border: 1px solid #555;
+}
+
+mat-drawer-content {
+  display: flex;
+  flex-direction: column;
+}
+
+mat-drawer{
+  width: 25%;
+}
+
+.cart-container{
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+
+}
+
+.button-close{
+  display: flex;
+  flex-wrap: wrap;
+  width:100%;
+  justify-content: flex-end;
+  margin-right:51%;
+
+}
+
+.button-close button{
+  scale:60%;
+}
+
+.title{
+  margin-left: 10%;
+}
+
+.list-item{
+  display: flex;
+  flex-direction: column;
+  margin-left: 10%;
+  margin-right: 10%;
+  height: 65%;
+  max-height: 65%;
+  overflow: auto;
+}
+
+.item{
+  display: flex;
+  flex-direction: row;
+}
+
+.column-left{
+  margin-right:4%;
+}
+
+.img-container{
+  width: 70px;
+  height: 60px;
+  border-radius: 5px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: black;
+  border-radius: 2%;
+
+}
+
+.img-container img{
+  max-width: 70px;
+  max-height: 60px;
+
+}
+
+.column-right{
+  display: flex;
+  flex-direction: column;
+  width: 70%;
+}
+
+.first-row{
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+}
+
+.first-row h1{
+  font-size:15px;
+  margin: unset;
+}
+
+.second-row{
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+}
+
+.second-row h1{
+  font-size:10px;
+  margin: unset;
+}
+
+.second-row button{
+  scale: 80%;
+}
+
+.second-row span{
+  scale: 50%;
+}
+
+.complete-order {
+  margin-bottom:4%;
+}
+
+.complete-order button{
+color:white;
+background-color: rgb(34, 84, 171) !important;
+font-size:11px;
+width:100%;
+}
+
+.continue-research button{
+color:rgb(210, 0, 0);
+font-size:11px;
+border:solid 1px rgb(210, 0, 0);
+width:100%;
+}
+
+.buttons{
+margin-left:10%;
+margin-right: 10%;
+}

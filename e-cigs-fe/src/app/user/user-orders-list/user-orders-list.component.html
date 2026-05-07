@@ -1,0 +1,46 @@
+<div class="container-list">
+    <div class="title">
+        <h2>Storico Acquisti</h2>
+    </div>
+    <div class="list">
+        <table mat-table [dataSource]="dataSource" matSort (matSortChange)="announceSortChange($event)">
+
+          <!-- ID Column -->
+          <ng-container class="column-id" matColumnDef="id">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header sortActionDescription="Sort by id">
+                ID ORDINE
+            </th>
+            <td mat-cell *matCellDef="let order"> {{order.id}} </td>
+          </ng-container>
+
+          <!-- DATA Column -->
+          <ng-container class="column-date" matColumnDef="date">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header sortActionDescription="Sort by date">
+              DATA ORDINE
+            </th>
+            <td mat-cell *matCellDef="let order"> {{order.orderdate | date: 'dd/MM/yyyy'}} </td>
+          </ng-container>
+
+          <!-- COSTO Column -->
+          <ng-container class="column-total" matColumnDef="total">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header sortActionDescription="Sort by total">
+              COSTO
+            </th>
+
+            <td class ="with-icon" mat-cell *matCellDef="let order">
+                <div class="total">
+                    {{order.total | currency:'EUR':true}}
+                </div>
+                <div class="icon">
+                    <button mat-icon-button (click)="detail(order.id)">
+                        <mat-icon>remove_red_eye invert_colors</mat-icon>
+                    </button>
+                </div>
+            </td>
+          </ng-container>
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+        </table>
+      </div>
+    </div>
+

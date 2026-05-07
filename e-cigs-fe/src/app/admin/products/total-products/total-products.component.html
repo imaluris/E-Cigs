@@ -1,0 +1,17 @@
+<div class="total-products-container">
+    <div class="total">
+        <h1>Totale prodotti caricati</h1>
+    </div>
+
+    <div class="graph-total">
+        <canvas style="margin-right: 0;" baseChart 
+        [data]="chartData"
+        [labels]="chartLabels"
+        [type]="chartType"
+        [options]="chartOptions"
+        [legend]="lineChartLegend" >
+        </canvas>
+
+    </div>
+</div>
+

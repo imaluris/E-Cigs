@@ -1,0 +1,60 @@
+.container{
+  display: flex;
+  flex-direction: column;
+  flex-direction: column;
+  justify-content: center; /* Centra i figli verticalmente */
+  padding: 3%;
+}
+.second-row,.third-row,.fourth-row{
+  margin: 2%;
+}
+.first-row{
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+.second-row{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.third-row{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.first-row button{
+  background-color: gainsboro;
+  color:black;
+  box-shadow: none !important;
+}
+.second-row button{
+  color: green;
+  background-color: gainsboro;
+}
+.second-row span{
+
+
+  font-weight:600;
+  color: black;
+  font-size: large;
+}
+.third-row span{
+  color: grey;
+  text-align: center !important;
+}
+.delete-button{
+  color:white;
+  background-color: red;
+  width: 25%;
+}
+.annulla-button{
+
+}
+.fourth-row{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 7.5%;
+}

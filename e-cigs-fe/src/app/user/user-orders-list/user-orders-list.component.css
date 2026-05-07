@@ -1,0 +1,75 @@
+.container-list{
+    background-color: white;
+}
+
+table{
+    width: 100%;
+  }
+  
+  th.mat-sort-header-sorted {
+    color: black;
+  }
+
+  .title h2{
+    font-size: 15px;
+    margin-top:1.2%;
+    padding-top:3%;
+    padding-left:2%;
+  }
+
+  .with-icon{
+    display:flex;
+    flex-direction: row;
+    align-content: center;
+  }
+
+
+  ::ng-deep .mdc-data-table__cell{
+    font-size:12px;
+    align-items: center;
+    height: inherit;
+  }
+
+  ::ng-deep .mat-sort-header-content{
+    font-size:12px;
+    font-weight: bold;
+  }
+
+.icon{
+    align-content: center !important;
+    justify-content: center !important;
+}
+
+::ng-deep .icon span{
+    
+    align-content: center !important;
+    justify-content: center !important;
+}
+
+.column-total{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+
+}
+
+.total{
+    flex-basis: 100%;
+}
+
+::ng-deep td{
+    padding:unset;
+}
+
+::ng-deep .mat-icon{
+    margin:0 !important;
+}
+
+::ng-deep .list{
+  max-height: 555px;
+  max-width: 100%;
+  overflow: auto;
+}
+
+
+  

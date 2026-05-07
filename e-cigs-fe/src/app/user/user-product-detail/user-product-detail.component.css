@@ -1,0 +1,248 @@
+.detail-container{
+    display: flex;
+    flex-direction: column;
+    background-color: white;
+    width: 90vw;
+    margin-top: 4%;
+    margin-left: auto;
+    margin-right: auto;
+    padding-bottom: 1%;
+    margin-bottom: 5%;
+}
+
+.first-row{
+    display: flex;
+    flex-direction: row;
+    margin-left:2%;
+}
+
+.images{
+    display: flex;
+    flex-direction: row;
+    margin:2%;
+}
+
+.list-image{
+    margin-right: 2%;
+}
+
+.list-container img{
+    max-width: 100%;
+    max-height: 100%;
+}
+
+.list-container{
+    display: flex;
+    flex-direction: column;
+    width:100px;
+    height: 100px;
+    margin-bottom: 10%;
+    border-radius: 5%;
+    justify-content: center;
+    align-items: center;
+    background-color: black;
+}
+
+.first-image{
+    width: 400px;
+    height: 430px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: black;
+    border-radius: 2%;
+}
+
+.first-image img{
+    max-width: 100%;
+    max-height: 100%;
+}
+
+.details{
+    display: flex;
+    flex-direction: column;
+    margin:2%;
+    width:100%;
+}
+
+.title h1{
+    font-size:25px;
+    font-weight: bold;
+}
+
+.price h2{
+    font-size:25px;
+    font-weight: normal;
+}
+
+.type-serial{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+}
+
+.type h2{
+    color: gray;
+    font-size: 11px;
+    margin-bottom:unset;
+}
+
+.type h3{
+    margin-bottom:unset;
+}
+
+.serial{
+
+    flex-basis: 60%;
+
+}
+
+.serial h2{
+    color: gray;
+    font-size: 11px;
+    margin-bottom:unset;
+}
+
+.serial h3{
+    margin-bottom:unset;
+}
+
+.description h2{
+    color: gray;
+    font-size: 11px;
+    margin-bottom:unset;
+}
+
+.buy{
+    display: flex;
+    flex-wrap: wrap;
+    width: 100%;
+    height: 100%;
+    justify-content: flex-end;
+    align-content: flex-end;
+}
+.buy button{
+    align-self: center;
+    background-color:rgb(34, 84, 171);
+    color:white;
+    margin-right: 4%;
+    margin-bottom: 2%;
+    font-size: 12px;
+}
+
+.related-title h1{
+    margin-left:2%;
+    font-weight: bold;
+}
+
+.second-row{
+    display: flex;
+    flex-direction: column;
+    margin-left:2%;
+}
+
+.list-products{
+    display: flex;
+    flex-direction: row;
+    height: auto;
+    margin-left:1%;
+
+}
+
+.product-card {
+    max-width: 180px;
+    margin:1%;
+  }
+
+  .example-header-image {
+    background-image: url('https://material.angular.io/assets/img/examples/shiba1.jpg');
+    background-size: cover;
+  }
+
+  /*MODIFICHE CARD ANGULAR MATERIAL*/
+  ::ng-deep .mat-mdc-card-title{
+    font-size: unset !important;
+  }
+
+  ::ng-deep .mat-mdc-card-content{
+    font-weight: bold !important;
+    margin-top:5%;
+    margin-bottom:5%;
+  }
+
+
+  ::ng-deep .mat-mdc-card-header{
+    padding: 5% 5% 5% 10% !important;
+
+  }
+
+.form-button button{
+    background-color:rgb(34, 84, 171);
+    width:100%;
+    color:white!important;
+}
+
+
+::ng-deep.mdc-card__actions{
+    justify-content: center;
+    display: unset !important;
+}
+
+::ng-deep .mdc-line-ripple::before{
+    position: unset !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    width: unset !important;
+    border: unset !important;
+    content: unset !important;
+  }
+::ng-deep .mdc-line-ripple::after{
+    position: unset !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    width: unset !important;
+    border: unset !important;
+    content: unset !important;
+  }
+
+  ::ng-deep .mdc-text-field{
+    border: solid 1px;
+    border-bottom-right-radius: 4px !important;
+    border-bottom-left-radius: 4px !important;
+  }
+
+  .example-container {
+    width: 100%;
+    height: 93vh;
+  }
+
+  ::ng-deep .example-container-admin .mat-drawer-content{
+    width: 100%;
+    height: 93vh;
+    overflow: unset !important;
+  }
+  .body{
+    width: 100%;
+    height: 100%;
+  }
+  .mat-drawer{
+    width: 15%;
+  }
+
+  .image-container{
+    display: flex;
+    flex-direction: column;
+    width:180px;
+    height: 180px;
+    margin-bottom: 10%;
+    border-radius: 5%;;
+    justify-content: center;
+    align-items: center;
+    background-color: black;
+}
+
+.image-container img{
+  max-width:100%;
+  max-height: 100%;
+}
+

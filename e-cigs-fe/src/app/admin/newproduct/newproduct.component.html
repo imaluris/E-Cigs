@@ -1,0 +1,83 @@
+<div class="update-product-container">
+    <div class="path">
+        <h3>Prodotti / Tutti i prodotti / <strong>Aggiungi prodotto</strong></h3>
+    </div>
+    <div class="title-button">
+        <div class="title">
+            <h1>Aggiungi prodotto</h1>
+        </div>
+    </div>
+    <div class="update-product">
+        <div class="first-row">
+            <h2>Informazioni Generali</h2>
+        </div>
+        <div class="second-row">
+            <div class="first-col">
+                <div class="image">
+                  <img class="main-img" [src]="url" />
+                </div>
+                <div class="buttons">
+                    <div class="button-update">
+                        <button mat-button (click)="fileInput.click()">MODIFICA</button>
+                        <input type="file" style="display: none;" (change)="onFileSelected($event)" #fileInput>
+                    </div>
+                </div>
+            </div>
+            <div class="second-col">
+                <div class="form-div">
+                    <form [formGroup]="productform" (ngSubmit)="save()">
+                        <div class="first-row-form">
+                            <mat-form-field appearance="outline" id="name-field" class="form-first-row-1">
+                                <mat-label>Nome prodotto</mat-label>
+                                <input matInput placeholder="Nome prodotto" formControlName="productname" />
+                            </mat-form-field>
+                        </div>
+
+                        <div class="second-row-form">
+                            <mat-form-field id="type-field" appearance="outline" class="form-first-row-1">
+                                <mat-label>Tipologia</mat-label>
+                                <mat-select formControlName="type">
+                                    <mat-option value="sigaretta">sigaretta</mat-option>
+                                    <mat-option value="accessorio">accessorio</mat-option>
+                                    <mat-option value="ricambio">ricambio</mat-option>
+                                    <mat-option value="liquido">liquido</mat-option>
+                                </mat-select>
+                            </mat-form-field>
+
+                            <mat-form-field id="price-field" appearance="outline" class="form-second-row-2">
+                                <mat-label>Costo</mat-label>
+                                <span matPrefix>&nbsp;&euro;</span>
+                                <input matInput placeholder="Prezzo" formControlName="price" />
+                            </mat-form-field>
+
+                            <mat-form-field id="serial-field" appearance="outline" class="form-second-row-3">
+                                <mat-label>Codice prodotto</mat-label>
+                                <input matInput placeholder="Codice prodotto" formControlName="serial" />
+                            </mat-form-field>
+
+                            <mat-form-field id="brand-field" appearance="outline" class="form-second-row-4">
+                                <mat-label>Marca</mat-label>
+                                <input matInput placeholder="Marca prodotto" formControlName="brand" />
+                            </mat-form-field>
+                        </div>
+                        <div class="third-row-form">
+                            <mat-form-field id="description-field" appearance="outline" class="form-third-row-1">
+                                <mat-label>Descrizione</mat-label>
+                                <input matInput placeholder="Descrizione prodotto" formControlName="description" />
+                            </mat-form-field>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+        </div>
+        <div class="third-row">
+            <div class="text-field">
+                <h3>* campi obbligatori</h3>
+            </div>
+            <div class="button-save">
+                <button mat-flat-button class="save-button" type="submit" [disabled]="productform.invalid" (click)="save()"> SALVA </button>
+            </div>
+        </div>
+    </div>
+</div>

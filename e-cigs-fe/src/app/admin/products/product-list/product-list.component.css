@@ -1,0 +1,123 @@
+.list-container{
+  background-color: white;
+  height: 100%;
+}
+
+.list{
+    height: auto;
+  }
+
+  th.mat-sort-header-sorted {
+    color: black;
+  }
+  
+  .title{
+    display: flex;
+    align-content: center;
+    justify-content: center;
+    margin-bottom:2%;
+  }
+
+  .title h1{
+    font-size: 25px;
+    margin-top:1.2%;
+    padding-top:3%;
+    padding-left:2%;
+    font-weight: bold;
+  }
+
+  .with-icon{
+    display:flex;
+    flex-direction: row;
+    align-content: center;
+  }
+
+
+  ::ng-deep .mdc-data-table__cell{
+    font-size:15px;
+    align-items: center;
+    height: inherit;
+  }
+
+  ::ng-deep .mat-sort-header-content{
+    font-size:15px;
+    font-weight: bold;
+  }
+
+.icon{
+    display: flex;
+    flex-direction: row;
+    align-content: center !important;
+    justify-content: center !important;
+}
+
+::ng-deep .icon span{
+    
+    align-content: center !important;
+    justify-content: center !important;
+}
+
+.column-country{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+
+}
+
+.price{
+    flex-basis: 100%;
+}
+
+::ng-deep td{
+    padding:unset;
+}
+
+::ng-deep .mat-icon{
+    margin:0 !important;
+}
+
+::ng-deep .mat-sort-header-content{
+  font-size:12px !important;
+}
+
+::ng-deep .mdc-data-table__cell{
+  font-size:12px !important;
+}
+
+mat-icon{
+  scale:80%;
+}
+
+.action-row{
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+}
+
+.button{
+  align-self: center;
+  margin-top: 1%;
+}
+
+.selection mat-form-field{
+  margin-top: 5%;
+}
+
+.selection{
+  margin-right: 2%;
+  margin-left: 2%;
+}
+
+::ng-deep.mat-mdc-form-field-bottom-align::before {
+  display: unset!important;
+}
+
+::ng-deep .table-container{
+  height: 320px;
+  max-width: 100%;
+  overflow: auto;
+}
+  
+
+
+  

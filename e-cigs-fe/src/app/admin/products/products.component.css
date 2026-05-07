@@ -1,0 +1,38 @@
+.product-container{
+    display: flex;
+    flex-direction: column;
+}
+
+.path h3{
+    font-size: 12px;
+    margin: 0% 0% 0% 2% !important;
+}
+
+.title h1{
+    font-size: 22px;
+    margin: 0% 0% 0% 2% !important;
+}
+
+h3{
+    margin: unset !important;
+}
+
+.first-row{
+    display: flex;
+    flex-direction: row;
+    height: 70%;
+}
+
+.left{
+    width:25%;
+    margin:1% 1% 0% 2%;
+}
+
+.right{
+    width: 75%;
+    margin:1% 2% 0% 1%;
+}
+
+.second-row{
+    margin:2%;
+}

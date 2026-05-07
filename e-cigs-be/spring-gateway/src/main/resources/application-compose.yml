@@ -1,0 +1,34 @@
+server:
+  port: 8080
+
+eureka:
+  client:
+    serviceUrl:
+      defaultZone: http://discoveryserver:8761/eureka/
+  instance:
+    prefer-ip-address: true
+    hostname: localhost
+ 
+spring:
+  application:
+    name: spring-gateway
+  cloud:
+    gateway:
+      default-filters:
+        - DedupeResponseHeader=Access-Control-Allow-Credentials Access-Control-Allow-Origin
+      globalcors:
+        corsConfigurations:
+          '[/**]':
+            allowedOrigins: "*"
+            allowedMethods: "*"
+            allowedHeaders: "*"
+      routes:
+      - id: serviceMicro1
+        uri: lb://MICRO1
+        predicates:
+        - Path=/micro1/**
+      
+      - id: serviceMicro2
+        uri: lb://MICRO2
+        predicates:
+        - Path=/micro2/**

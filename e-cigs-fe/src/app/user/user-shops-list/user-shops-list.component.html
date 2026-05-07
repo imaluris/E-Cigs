@@ -1,0 +1,46 @@
+<div class="container-list">
+    <div class="title">
+        <h1>Lista negozi</h1>
+    </div>
+    <div class="list">
+        <table mat-table [dataSource]="dataSource" matSort (matSortChange)="announceSortChange($event)">
+    
+          <!-- ID Column -->
+          <ng-container class="column-shopname" matColumnDef="shopname">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header sortActionDescription="Sort by shopname">
+                NOME
+            </th>
+            <td mat-cell *matCellDef="let shop"> {{shop.shopname}} </td>
+          </ng-container>
+    
+          <!-- DATA Column -->
+          <ng-container class="column-residency" matColumnDef="address">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header sortActionDescription="Sort by address">
+                CITTA'
+            </th>
+            <td mat-cell *matCellDef="let shop"> {{shop.residency}} ({{shop.province}}) </td>
+          </ng-container>
+    
+          <!-- COSTO Column -->
+          <ng-container class="column-country" matColumnDef="country">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header sortActionDescription="Sort by country">
+                NAZIONE
+            </th>
+            
+            <td class ="with-icon" mat-cell *matCellDef="let shop">
+                <div class="country">
+                    {{shop.country}}
+                </div>
+                <div class="icon">
+                    <button mat-icon-button (click)="openShop(shop.id)">
+                        <mat-icon>remove_red_eye invert_colors</mat-icon>
+                    </button>
+                </div>
+            </td>
+          </ng-container>
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+        </table>
+  </div>
+</div>
+

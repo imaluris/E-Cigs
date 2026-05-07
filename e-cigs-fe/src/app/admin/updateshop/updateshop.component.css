@@ -1,0 +1,97 @@
+.container{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1.2%;
+}
+.main-text{
+  width: 100%;
+}
+.main-text h1{
+  margin-top: 1%;
+}
+#current-page, .main-text h1{
+  font-weight: 600;
+}
+.form-div{
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  background-color: white;
+  margin: 1%;
+  border-radius: 3px;
+}
+.first-row{
+  margin-top: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline-end: 15px;
+  padding-inline-start: 15px;
+
+}
+.save-button{
+  background-color:rgb(34, 84, 171)!important;
+  color:white !important;
+  width: 15%;
+}
+.first-row h1{
+  font-weight: 550;
+}
+.second-row{
+  margin-top: 15px;
+  display: flex;
+  align-items: center;
+  padding-inline-end: 15px;
+  padding-inline-start: 15px;
+
+}
+.form-second-row-1{
+    width: 50%;
+}
+.form-third-row-1{
+  width: 100%;
+  margin-right: 0.6%;
+}
+.form-third-row-2,.form-third-row-3{
+  width: 100%;
+  margin-left: 0.6%;
+  margin-right: 0.6%;
+}
+.form-third-row-4{
+  width: 100%;
+  margin-left: 0.6%;
+}
+.third-row{
+  margin-top: 15px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding-inline-end: 15px;
+  padding-inline-start: 15px;
+
+}
+.fourth-row{
+  margin-top: 15px;
+  margin-bottom: 15px;
+  display: flex;
+  height: 40%;
+  padding-inline-end: 15px;
+  padding-inline-start: 15px;
+
+}
+.form-fourth-row-1{
+  width: 100%;
+  height: 100%;
+  white-space: pre-wrap !important;
+}
+::ng-deep.mat-mdc-form-field-bottom-align::before {
+  display: unset!important;
+}
+::ng-deep .form-fourth-row-1 .mat-mdc-form-field-infix{
+  height:350px !important;
+  width: 100% !important;
+}
+::ng-deep .textarea1{
+    height: 320px !important;
+}

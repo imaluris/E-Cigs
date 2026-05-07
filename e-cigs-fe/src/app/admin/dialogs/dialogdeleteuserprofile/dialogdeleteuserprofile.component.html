@@ -1,0 +1,18 @@
+<div class="container">
+  <div class="first-row">
+    <button mat-mini-fab mat-dialog-close >
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+
+  <div class="second-row">
+    <span>Sei sicuro di voler eliminare l'account?</span>
+  </div>
+  <div class="third-row">
+    <span>Procedendo eliminerai in via definitiva l'account dell'utente</span>
+  </div>
+  <div class="fourth-row">
+      <button mat-button class="annulla-button" [mat-dialog-close]="false">ANNULLA</button>
+      <button mat-button class="delete-button" [mat-dialog-close]="true">ELIMINA</button>
+  </div>
+</div>

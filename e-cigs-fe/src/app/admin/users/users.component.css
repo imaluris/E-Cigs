@@ -1,0 +1,61 @@
+.container{
+  display: flex!important;
+  flex-direction: column!important;
+
+  align-items: center!important;
+  padding: 1.2%!important;
+  margin: 0 !important;
+}
+.main-text{
+  width: 100%;
+}
+.main-text h1{
+  margin-top: 1%;
+}
+.first-row h1{
+  font-weight: 550;
+}
+.main-text h1{
+  font-weight: 600;
+}
+#current-page{
+  font-weight: 600;
+}
+
+.list{
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  background-color: white;
+  justify-content: center;
+}
+.first-row-div{
+  display: flex;
+  flex-direction: row;
+  margin-top: 2%;
+  margin-left: 2%;
+  margin-bottom: 2%;
+  align-items: center;
+}
+
+::ng-deep.mat-mdc-form-field-bottom-align::before {
+  display: unset!important;
+}
+
+.applica-button{
+  margin-left: 1.5%;
+}
+.creation-date-div{
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+}
+.creation-date-div{
+  flex-basis: 50%;
+}
+
+.second-row-div{
+  height: 500px;
+  overflow:auto;
+}

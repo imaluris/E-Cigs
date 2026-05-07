@@ -1,0 +1,42 @@
+<mat-button-toggle-group>
+  <mat-accordion>
+    <!-- Utenti -->
+    <mat-expansion-panel>
+      <mat-expansion-panel-header>
+        <div class="sidebar-main-panel">
+          <mat-icon class="icon">group</mat-icon>
+          <mat-panel-title> Utenti </mat-panel-title>
+        </div>
+      </mat-expansion-panel-header>
+      <div class="sidebar-buttons-div">
+
+          <mat-button-toggle value="3" routerLink="users">Tutti gli utenti</mat-button-toggle>
+
+      </div>
+    </mat-expansion-panel>
+    <!-- codice per verificare se pannello è aperto da ts -->
+    <!-- Prodotti -->
+    <mat-expansion-panel
+      (opened)="panelOpenState = true"
+      (closed)="panelOpenState = false"
+    >
+      <mat-expansion-panel-header>
+        <div class="sidebar-main-panel">
+          <mat-icon class="icon">all_inbox</mat-icon>
+          <mat-panel-title > Prodotti </mat-panel-title>
+        </div>
+      </mat-expansion-panel-header>
+      <div class="sidebar-buttons-div">
+        <mat-button-toggle value="2" routerLink="/admin/products">Tutti i prodotti</mat-button-toggle>
+        <mat-button-toggle value="4" routerLink="/admin/newproduct">Aggiungi nuovo</mat-button-toggle>
+      </div>
+    </mat-expansion-panel>
+    <!-- Il tuo profilo -->
+    <div class="sidebar-buttons-div">
+      <mat-button-toggle class="profile-button" value="1" routerLink="profile">
+        <mat-icon class="icon-button">person
+        </mat-icon>
+        Il tuo profilo</mat-button-toggle>
+    </div>
+  </mat-accordion>
+</mat-button-toggle-group>

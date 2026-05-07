@@ -1,0 +1,124 @@
+<div class="container">
+  <div class="main-text">
+    <div class="text">
+      <h1>Modifica profilo</h1>
+    </div>
+  </div>
+
+  <div class="form-div">
+    <form [formGroup]="updateform" (ngSubmit)="save()">
+      <div class="first-row">
+        <div class="image">
+          <div class="image-button-container">
+            <button mat-mini-fab color="primary" class="image-button" type="button" (click)="fileInput.click()">
+              <mat-icon>create</mat-icon>
+            </button>
+          </div>
+          <img [src]="url" alt="icona ecigs"/>
+          <input type="file" style="display: none;" (change)="onFileSelected($event)" #fileInput>
+        </div>
+        <button mat-flat-button class="save-button" type="submit" [disabled]="updateform.invalid">
+          Salva
+        </button>
+      </div>
+      <div class="general-information">
+        <div class="gi-text">
+          <h1>Informazioni Generali</h1>
+        </div>
+        <div class="first-row-gi">
+          <mat-form-field appearance="outline" class="form-first-row-1">
+            <mat-label>Cognome</mat-label>
+            <input matInput  placeholder="Cognome" formControlName="surname"/>
+          </mat-form-field>
+          <mat-form-field appearance="outline" class="form-first-row-2">
+            <mat-label>Nome</mat-label>
+            <input matInput  placeholder="Nome" formControlName="name" />
+          </mat-form-field>
+          <mat-form-field appearance="outline" class="form-first-row-3">
+            <mat-label>Genere</mat-label>
+            <input matInput placeholder="Genere" formControlName="gender" />
+          </mat-form-field>
+        </div>
+        <div class="second-row-gi">
+          <mat-form-field appearance="outline" class="form-second-row-1">
+            <mat-label>Email</mat-label>
+            <input matInput placeholder="Email" formControlName="email" />
+          </mat-form-field>
+          <mat-form-field appearance="outline" class="form-second-row-2">
+            <mat-label>Data di nascita</mat-label>
+            <input matInput [matDatepicker]="datepicker" formControlName="dateofbirth" />
+            <mat-datepicker-toggle matIconSuffix [for]="datepicker"></mat-datepicker-toggle>
+            <mat-datepicker #datepicker>
+              <mat-datepicker-actions>
+                <button mat-button matDatepickerCancel>Cancel</button>
+                <button mat-raised-button color="primary" matDatepickerApply>
+                  Apply
+                </button>
+              </mat-datepicker-actions>
+            </mat-datepicker>
+          </mat-form-field>
+        </div>
+        <div class="third-row-gi">
+          <mat-form-field appearance="outline" class="form-third-row-1">
+            <mat-label>Nazione</mat-label>
+            <input matInput placeholder="Nazione" formControlName="country"  />
+          </mat-form-field>
+          <mat-form-field appearance="outline" class="form-third-row-2">
+            <mat-label>Provincia</mat-label>
+            <input matInput placeholder="Provincia"  formControlName="province"/>
+          </mat-form-field>
+          <mat-form-field appearance="outline" class="form-third-row-3">
+            <mat-label>Residenza</mat-label>
+            <input matInput placeholder="Residenza" formControlName="residency"  />
+          </mat-form-field>
+          <mat-form-field appearance="outline" class="form-third-row-4">
+            <mat-label>Indirizzo</mat-label>
+            <input matInput placeholder="Indirizzo" formControlName="address"  />
+          </mat-form-field>
+        </div>
+        <div class="mandatory-text-gi">
+          <span>* Campi obbligatori</span>
+        </div>
+      </div>
+      <div class="access-information">
+        <div class="ai-text">
+          <h1>Informazioni Accesso</h1>
+        </div>
+        <div class="first-row-ai">
+        </div>
+        <div class="second-row-ai">
+          <mat-form-field appearance="outline" class="form-first-row-1-ai">
+            <mat-label>Password</mat-label>
+            <input matInput [type]="hide ? 'password' : 'text'" formControlName="password" required/>
+            <mat-error *ngIf="updateform.invalid">{{getErrorMessagePassword()}}</mat-error>
+            <button mat-icon-button matSuffix (click)="hide = !hide" [attr.aria-label]="'Hide password'"
+              [attr.aria-pressed]="hide" type="button">
+              <mat-icon>{{ hide ? "visibility_off" : "visibility" }}</mat-icon>
+            </button>
+          </mat-form-field>
+          <mat-form-field appearance="outline" class="form-first-row-2-ai">
+            <mat-label>Conferma password</mat-label>
+            <input matInput [type]="hide2 ? 'password' : 'text'" formControlName="confirmpassword" required (input)="onConfirmPasswordInput()"/>
+            <!-- <mat-error *ngIf="updateform.get('confirmpassword')!.hasError('passwordsNotMatch')">Errore</mat-error> -->
+            <mat-error *ngIf="updateform.invalid">{{getErrorMessageConfirmPassword()}}</mat-error>
+            <button mat-icon-button matSuffix (click)="hide2 = !hide2" [attr.aria-label]="'Hide password'"
+              [attr.aria-pressed]="hide2" type="button">
+              <mat-icon>{{ hide2 ? "visibility_off" : "visibility" }}</mat-icon>
+            </button>
+          </mat-form-field>
+        </div>
+      </div>
+      <div class="account-management">
+        <div class="am-text">
+          <h1>Gestione Account</h1>
+          <span>Puoi eliminare il tuo account e tutti i dati associati ad
+            esso</span>
+        </div>
+        <div class="second-row-am"></div>
+        <button (click)="confirmDeleteDialog()" mat-stroked-button color="warn" type="button" class="delete-button">
+          Elimina
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

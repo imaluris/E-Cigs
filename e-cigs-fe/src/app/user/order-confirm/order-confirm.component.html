@@ -1,0 +1,72 @@
+<div class="confirm-container">
+    <div class="first-row">
+        <div class="order-confirm-icon">
+            <mat-icon>check_circle_outline</mat-icon>
+        </div>
+        <div class="title">
+            <h1>Ordine effettuato!</h1>
+        </div>
+        <div class="subtitle">
+            <h2>Il tuo ordine n. {{lastOrder.id}} è andato a buon fine.</h2>
+        </div>
+        <div class="line">
+            <hr>
+        </div>
+    </div>
+    <div class="second-row">
+        <div class="title">
+            <h1>Info utente</h1>
+        </div>
+        <div class="address-title">
+            <h3>DATI DI RESIDENZA</h3>
+        </div>
+        <div class="address">
+            <h3>{{customerDTO.address}}</h3>
+        </div>
+        <div class="line">
+            <hr>
+        </div>
+    </div>
+    <div class="third-row">
+        <div class="title">
+            <h1>Info prodotti</h1>
+        </div>
+        <div class="product-list" *ngFor="let product of confirmList">
+            <div class="col-sx">
+                <div class="image-container">
+                    <img mat-card-image [src]="product.description">
+                </div>  
+            </div>
+            <div class="col-dx">
+                <div class="name-product">
+                    <h2>{{product.productname}}</h2>
+                </div>
+                <div class="price-product">
+                    <h2>{{product.price | currency: 'EUR': 'symbol'}}</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="fourth-row">
+        <div class="line">
+            <hr>
+        </div>
+        <div class="row-subtotal">
+            <div class="title-subtotal">
+                <h1>Sub totale:</h1>
+            </div>
+            <div class="price-subtotal">
+                <h1>{{subtotal | currency: 'EUR': 'symbol'}}</h1>
+            </div>
+        </div>
+        <div class="row-total">
+            <div class="title-total">
+                <h1>Totale:</h1>
+            </div>
+            <div class="price-total">
+                <h1>{{total | currency: 'EUR': 'symbol'}}</h1>
+            </div>
+        </div>
+
+    </div>
+</div>

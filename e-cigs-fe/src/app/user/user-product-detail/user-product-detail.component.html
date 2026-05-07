@@ -1,0 +1,72 @@
+<div class="detail-container">
+    <div class="first-row">
+        <div class="images">
+            <div class="list-image">
+                <div class="list-container">
+                    <img mat-card-image [src]="urls[1]">
+                </div>
+                <div class="list-container">
+                    <img mat-card-image [src]="urls[2]">
+                </div>
+                <div class="list-container">
+                    <img mat-card-image [src]="urls[3]">
+                </div>
+                <div class="list-container">
+                    <img mat-card-image [src]="urls[4]">
+                </div>
+            </div>
+            <div class="first-image">
+                <img mat-card-image [src]="urls[0]">
+            </div>
+        </div>
+        <div class="details">
+            <div class="title">
+                <h1>{{productDTO.productname}}</h1>
+            </div>
+            <div class="price">
+                <h2>{{productDTO.price | currency: 'EUR': 'symbol'}}</h2>
+            </div>
+            <div class="type-serial">
+                <div class="type">
+                    <h2>TIPOLOGIA</h2>
+                    <h3>{{productDTO.type}}</h3>
+                </div>
+                <div class="serial">
+                    <h2>CODICE PRODOTTO</h2>
+                    <h3>{{productDTO.serial}}</h3>
+                </div>
+            </div>
+            <div class="description">
+                <h2> DESCRIZIONE</h2>
+                <h3>{{productDTO.description}}</h3>
+            </div>
+            <div class="buy" *ngIf="!isadmin">
+                <button mat-flat-button (click)="addToCart(productDTO.id)">ACQUISTA</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="second-row" *ngIf="!isadmin">
+        <div class="related-title">
+            <h1>Prodotti correlati</h1>
+        </div>
+        <div class="list-products" fxLayout="row wrap" fxLayoutGap="5px">
+            <mat-card class="product-card" *ngFor="let product of productList">
+                <div class="image-container">
+                    <img mat-card-image src="/../assets/sigaretta1.jpg">
+                </div>
+                <mat-card-header>
+                    <mat-card-title>{{product.productname}}</mat-card-title>
+                    <mat-card-subtitle>{{product.type}}</mat-card-subtitle>
+                </mat-card-header>
+                <mat-card-content>{{product.price | currency: 'EUR': 'symbol'}}</mat-card-content>
+                <mat-card-actions>
+                    <div class="form-button">
+                        <button mat-flat-button (click)="detailProduct(product.id)">Acquista</button>
+                    </div>
+                </mat-card-actions>
+            </mat-card>
+        </div>
+    </div>
+</div>
+

@@ -1,0 +1,38 @@
+
+<div class="container">
+  <div class="main-text">
+    <div class="text">
+      <span>Utenti / Tutti gli utenti / <span id="current-page">Dettaglio utente</span></span>
+      <h1>Dettaglio utente</h1>
+    </div>
+  </div>
+
+  <div class="profile-detail">
+    <div class="first-row-detail">
+      <h1>{{customerdata.name}} {{customerdata.surname}}</h1>
+      <button mat-stroked-button color="primary" (click)="deleteDialog(customerdata.user.id)">Elimina</button>
+    </div>
+    <div class="second-row-detail">
+      <div class="detail-container">
+        <span>EMAIL</span>
+        <h3>{{customerdata.user.username}}</h3>
+      </div>
+      <div class="detail-container">
+        <span>DATA DI NASCITA</span>
+        <h3>{{customerdata.dateofbirth|date:'dd/MM/yyyy'}}</h3>
+      </div>
+      <div class="detail-container">
+        <span>GENERE</span>
+        <h3>{{customerdata.gender}}</h3>
+      </div>
+      <div class="detail-container">
+        <span>INDIRIZZO</span>
+        <h3>{{customerdata.address}}</h3>
+      </div>
+      <div class="detail-container">
+        <span>PASSWORD</span>
+        <h3>***********</h3>
+      </div>
+    </div>
+  </div>
+</div>

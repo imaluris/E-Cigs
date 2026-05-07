@@ -1,0 +1,189 @@
+<div class="update-product-container">
+    <div class="path">
+        <h3>Prodotti / Tutti i prodotti / <strong>Modifica prodotto</strong></h3>
+    </div>
+    <div class="title-button">
+        <div class="title">
+            <h1>Modifica prodotto</h1>
+        </div>
+        <div class="button">
+            <button mat-button (click)="openConfirmDeleteDialog()">ELIMINA</button>
+        </div>
+    </div>
+    <div class="update-product">
+        <div class="first-row">
+            <h2>Informazioni Generali</h2>
+        </div>
+        <div class="second-row">
+            <div class="first-col">
+                <div class="image">
+                    <img mat-card-image [src]="urls[0]">
+                </div>
+                <div class="buttons">
+                    <div class="button-cancel">
+                        <button mat-button (click)="removeImage(0)">CANCELLA</button>
+                    </div>
+                    <div class="button-update">
+                        <button [disabled]="imagenames[0]!==''" mat-button (click)="fileInput.click()">MODIFICA</button>
+                        <input type="file" style="display: none;" (change)="onFileSelected($event,0)" #fileInput>
+                    </div>
+                </div>
+            </div>
+            <div class="second-col">
+                <div class="form-div">
+                    <form [formGroup]="productform" (ngSubmit)="save()">
+                        <div class="first-row">
+                            <mat-form-field id="name-field" appearance="outline" class="form-first-row-1">
+                                <mat-label>Nome prodotto</mat-label>
+                                <input matInput placeholder="Nome prodotto" formControlName="productname" />
+                            </mat-form-field>
+                        </div>
+
+                        <div class="second-row">
+                            <mat-form-field id="type-field" appearance="outline" class="form-first-row-1">
+                                <mat-label>Tipologia</mat-label>
+                                <mat-select formControlName="type">
+                                    <mat-option value="sigaretta">sigaretta</mat-option>
+                                    <mat-option value="accessorio">accessorio</mat-option>
+                                </mat-select>
+                            </mat-form-field>
+
+                            <mat-form-field id="price-field" appearance="outline" class="form-second-row-2">
+                                <mat-label>Costo</mat-label>
+                                <span matPrefix>&nbsp;&euro;</span>
+                                <input matInput placeholder="Prezzo" formControlName="price"/>
+                            </mat-form-field>
+
+                            <mat-form-field id="serial-field" appearance="outline" class="form-second-row-3">
+                                <mat-label>Codice prodotto</mat-label>
+                                <input matInput placeholder="Codice prodotto" formControlName="serial" />
+                            </mat-form-field>
+
+                            <mat-form-field id="brand-field" appearance="outline" class="form-second-row-4">
+                                <mat-label>Marca</mat-label>
+                                <input matInput placeholder="Marca prodotto" formControlName="brand" />
+                            </mat-form-field>
+                        </div>
+                        <div class="third-row">
+                            <mat-form-field id="description-field" appearance="outline" class="form-third-row-1">
+                                <mat-label>Descrizione</mat-label>
+                                <input matInput placeholder="Descrizione prodotto" formControlName="description" />
+                            </mat-form-field>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div class="third-row">
+            <div class="subtitle-other-image">
+                <h2>Altre immagini</h2>
+            </div>
+            <div class="add-image-button">
+            </div>
+        </div>
+        <div class="fourth-row">
+            <div class="other-image">
+                <div class="col-sx">
+                  <img [src]="urls[1]" *ngIf="urls[1]!==''" alt="icona ecigs"/>
+                    <button (click)="fileInput.click()" *ngIf="urls[1]===''" mat-icon-button>
+                        <mat-icon>image</mat-icon>
+                        <input type="file" style="display: none;" (change)="onFileSelected($event,1)" #fileInput>
+                    </button>
+                </div>
+                <div class="col-dx">
+                    <div class="image-name">
+                        <h3>{{imagenames[1]}}</h3>
+                    </div>
+                    <div class="image-info">
+                        <h3 *ngIf="imagesizes[1]!==0">IMMAGINE / {{imagesizes[1]|bytesToMb}}</h3>
+                        <h3 *ngIf="imagesizes[1]===0">IMMAGINE / MAX 1 MB</h3>
+                    </div>
+                </div>
+                <div class="col-end">
+                  <button  *ngIf="urls[1]!==''" class="remove-image-btn" mat-mini-fab (click)="removeImage(1)">
+                    <mat-icon>close</mat-icon>
+                  </button>
+                </div>
+            </div>
+            <div class="other-image">
+                <div class="col-sx">
+                  <img [src]="urls[2]" *ngIf="urls[2]!==''" alt="icona ecigs"/>
+                  <button (click)="fileInput.click()" *ngIf="urls[2]===''" mat-icon-button>
+                      <mat-icon>image</mat-icon>
+                      <input type="file" style="display: none;" (change)="onFileSelected($event,2)" #fileInput>
+                  </button>
+                </div>
+                <div class="col-dx">
+                    <div class="image-name">
+                        <h3>{{imagenames[2]}}</h3>
+                    </div>
+                    <div class="image-info">
+                      <h3 *ngIf="imagesizes[2]!==0">IMMAGINE / {{imagesizes[2]|bytesToMb}}</h3>
+                      <h3 *ngIf="imagesizes[2]===0">IMMAGINE / MAX 1 MB</h3>
+                    </div>
+                </div>
+                <div class="col-end">
+                  <button  *ngIf="urls[2]!==''" class="remove-image-btn" mat-mini-fab (click)="removeImage(2)">
+                    <mat-icon>close</mat-icon>
+                  </button>
+                </div>
+            </div>
+            <div class="other-image">
+                <div class="col-sx">
+                  <img [src]="urls[3]" *ngIf="urls[3]!==''" alt="icona ecigs"/>
+                  <button (click)="fileInput.click()" *ngIf="urls[3]===''" mat-icon-button>
+                      <mat-icon>image</mat-icon>
+                      <input type="file" style="display: none;" (change)="onFileSelected($event,3)" #fileInput>
+                  </button>
+                </div>
+                <div class="col-dx">
+                    <div class="image-name">
+                        <h3>{{imagenames[3]}}</h3>
+                    </div>
+                    <div class="image-info">
+                      <h3 *ngIf="imagesizes[3]!==0">IMMAGINE / {{imagesizes[3]|bytesToMb}}</h3>
+                      <h3 *ngIf="imagesizes[3]===0">IMMAGINE / MAX 1 MB</h3>
+                    </div>
+                </div>
+                <div class="col-end">
+                  <button  *ngIf="urls[3]!==''" class="remove-image-btn" mat-mini-fab (click)="removeImage(3)">
+                    <mat-icon>close</mat-icon>
+                  </button>
+                </div>
+            </div>
+            <div class="other-image">
+                <div class="col-sx">
+                  <img [src]="urls[4]" *ngIf="urls[4]!==''" alt="icona ecigs"/>
+                  <button (click)="fileInput.click()" *ngIf="urls[4]===''" mat-icon-button>
+                      <mat-icon>image</mat-icon>
+                      <input type="file" style="display: none;" (change)="onFileSelected($event,4)" #fileInput>
+                  </button>
+                </div>
+                <div class="col-dx">
+                    <div class="image-name">
+                        <h3>{{imagenames[4]}}</h3>
+                    </div>
+                    <div class="image-info">
+                      <h3 *ngIf="imagesizes[4]!==0">IMMAGINE / {{imagesizes[4]|bytesToMb}}</h3>
+                      <h3 *ngIf="imagesizes[4]===0">IMMAGINE / MAX 1 MB</h3>
+                    </div>
+                </div>
+                <div class="col-end">
+                  <button  *ngIf="urls[4]!==''" class="remove-image-btn" mat-mini-fab (click)="removeImage(4)">
+                    <mat-icon>close</mat-icon>
+                  </button>
+                </div>
+            </div>
+        </div>
+        <div class="fifth-row">
+            <div class="text-field">
+                <h3>* campi obbligatori</h3>
+            </div>
+            <div class="button-save">
+                <button mat-flat-button class="save-button" type="submit" [disabled]="productform.invalid" (click)="save()">
+                    SALVA
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

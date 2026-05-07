@@ -1,0 +1,112 @@
+.container{
+    display: flex;
+    width: 100%;
+    height: 100%;
+}
+.container-background{
+    position:fixed;
+    width: 100%;
+    height: 100%;
+}
+.background-top{
+    flex-direction: row;
+    background-color:rgb(34, 84, 171);
+    width: 100%;
+    height: 17%;
+}
+.elements{
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    align-items: center;
+}
+
+.ecigs-login-image{
+    display: flex;
+    background-image: url('/../assets/background.jpeg');
+    background-position: 50% 30%;
+    width:80%;
+    height:45%;
+    border-radius: 0 0 35px 35px;
+    justify-content: center;
+    align-items: center;
+
+}
+.ecigs-logo img{
+    filter:invert(1);
+    width: 57%;
+    height: 57%;
+}
+
+.ecigs-logo{
+    display: flex;
+    justify-content: center;
+}
+
+.login-form{
+    display: flex;
+    flex-direction: column;
+
+}
+
+
+.form-above-text{
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    margin-top: 20%;
+    margin-bottom:5%;
+}
+.form-above-text h1{
+    margin:0;
+
+}
+.form-below-text{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+#checkbox-below-text{
+    flex-basis: 50%;
+}
+#link-below-text{
+}
+.login-input{
+    display: flex;
+    flex-direction: column;
+
+}
+.form-button button{
+    background-color:rgb(34, 84, 171);
+    width:100%;
+    color:white!important;
+}
+
+.form-register-section{
+    display: flex;
+    margin-top:5%;
+    justify-content: center;
+}
+
+/* .input-email{
+    height: 10px !important;
+}
+
+::ng-deep .mat-mdc-text-field-wrapper{
+    height: 30px !important;
+}
+
+::ng-deep .mat-mdc-form-field-infix{
+    height: 20px !important;
+    padding:unset !important;
+}
+
+::ng-deep .mat-mdc-text-field-wrapper.mdc-text-field--outlined .mat-mdc-form-field-infix{
+    height: 20px !important;
+}
+
+.mat-mdc-form-field{
+    height: 50px !important;
+} */

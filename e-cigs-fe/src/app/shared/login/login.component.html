@@ -1,0 +1,48 @@
+<div class="container">
+
+  <div class="container-background">
+    <div class="background-top">
+
+    </div>
+  </div>
+
+  <div class="elements">
+    <div class="ecigs-login-image">
+      <div class="ecigs-logo">
+        <img src = "/../assets/e-cigs_1.svg" alt="icona ecigs"/>
+      </div>
+    </div>
+    <div class="login-form">
+        <div class="form-above-text">
+          <h1><b>Accedi ora</b></h1>
+          <span>Inserisci le credenziali di accesso inserite in fase di registrazione</span>
+        </div>
+        <div class="login-input">
+            <mat-form-field appearance="outline">
+              <mat-label>Email</mat-label>
+              <input matInput class="input-email" placeholder="pat@example.com" [formControl]="username" required>
+              <mat-error *ngIf="username.invalid">{{getErrorMessageEmail()}}</mat-error>
+            </mat-form-field>
+          <mat-form-field appearance="outline">
+            <mat-label>Password</mat-label>
+            <input matInput [type]="hide ? 'password' : 'text'" [formControl]="password" required>
+            <mat-error *ngIf="password.invalid">{{getErrorMessagePassword()}}</mat-error>
+            <button mat-icon-button matSuffix (click)="hide = !hide" [attr.aria-label]="'Hide password'" [attr.aria-pressed]="hide">
+              <mat-icon>{{hide ? 'visibility_off' : 'visibility'}}</mat-icon>
+            </button>
+          </mat-form-field>
+        </div>
+      <div class="form-below-text">
+        <mat-checkbox id="checkbox-below-text">Ricordami</mat-checkbox>
+        <a  routerLink="/forgotPassword" id="link-below-text" routerLinkActive="active" ariaCurrentWhenActive="page">Password dimenticata?</a>
+      </div>
+      <div class="form-button">
+        <button mat-flat-button (click)="login()">Accedi ora</button>
+      </div>
+      <div class="form-register-section">
+        <span>Non hai un account?<a routerLink="/registration"> Registrati</a></span>
+      </div>
+    </div>
+  </div>
+
+</div>

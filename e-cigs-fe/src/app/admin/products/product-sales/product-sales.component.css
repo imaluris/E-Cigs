@@ -1,0 +1,41 @@
+.product-sales-container{
+    background-color: white;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.sales h1{
+    margin: unset !important;
+    font-size:15px;
+    color: gray;
+}
+
+.graph-container{
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-content: center;
+    width: 100%;
+}
+
+::ng-deep .graph-sales{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center !important;
+    align-content: center !important;
+    height: auto !important;
+    width:50% !important;
+
+}
+
+::ng-deep .graph canvas{
+    margin-right: 0;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    align-content: center !important;
+    width: 50%;
+    height: 50%;
+}
